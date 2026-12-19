@@ -1,0 +1,99 @@
+name: Bug report
+description: Something does not work as documented
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste your MCP URL, token, private keys or unredacted logs.**
+        Your MCP URL contains the token. Redact `/t/<token>/` as `/t/<redacted>/`.
+        If this is a vulnerability, use a private security advisory instead.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before opening
+      options:
+        - label: I removed tokens, MCP URLs and secrets from everything below.
+          required: true
+        - label: I ran `mcp-anywhere doctor --json` and read the output.
+          required: true
+        - label: I searched existing issues and discussions.
+          required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the exact command and a short, redacted error message.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. bash install.sh --tunnel none --yes
+        2. mcp-anywhere ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other / container
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      placeholder: "mcp-anywhere 1.0.0 | Python 3.12.3 | mcp 1.30.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation path
+      options:
+        - Automatic (install.sh / install.ps1)
+        - Guided manual (setup wizard)
+        - pip / from checkout
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: tunnel
+    attributes:
+      label: Tunnel provider
+      options:
+        - none (local only)
+        - tailscale
+        - ngrok
+        - cloudflare
+        - quick
+        - own reverse proxy
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Redacted `mcp-anywhere doctor --json`
+      description: Paste the JSON. It does not contain tokens, but check for a URL in any hints.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Last 50 lines of `mcp-anywhere logs -n 50`, with tokens/URLs removed.
+      render: shell

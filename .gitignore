@@ -1,0 +1,52 @@
+# -- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# -- Virtualenvs / tooling ------------------------------------------------
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# -- Editors / OS ---------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# -- Secrets & runtime state (NEVER commit these) -------------------------
+.env
+.env.*
+!.env.example
+config.json
+state.json
+tokens.json
+token
+audit.log*
+*.log
+approvals/
+*.pid
+*.secret
+*.key
+*.pem
+!.github/workflows/*.yml
+
+# -- Local install artifacts ----------------------------------------------
+.mcp-anywhere/

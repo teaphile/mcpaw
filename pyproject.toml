@@ -1,0 +1,106 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-anywhere"
+dynamic = ["version"]
+description = "MCPANYWHERE - a secure, cross-platform MCP server that gives an AI agent explicitly-scoped access to your machine over a stable HTTPS URL."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "mcp-anywhere contributors" }]
+maintainers = [{ name = "mcp-anywhere contributors" }]
+keywords = ["mcp", "model-context-protocol", "chatgpt", "agent", "remote", "security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+  "Intended Audience :: Developers",
+]
+dependencies = [
+  "mcp>=1.30,<2",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+  "httpx>=0.27",
+  "ruff>=0.6",
+  "bandit>=1.7",
+  "pip-audit>=2.7",
+  "build>=1.2",
+]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27"]
+
+[project.scripts]
+mcp-anywhere = "mcp_anywhere.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/teaphile/mcpaw"
+Documentation = "https://github.com/teaphile/mcpaw/tree/main/docs"
+Repository = "https://github.com/teaphile/mcpaw"
+Issues = "https://github.com/teaphile/mcpaw/issues"
+Security = "https://github.com/teaphile/mcpaw/blob/main/SECURITY.md"
+Changelog = "https://github.com/teaphile/mcpaw/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/mcp_anywhere/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_anywhere"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/docs", "/scripts", "/install.sh", "/install.ps1",
+  "/README.md", "/LICENSE", "/SECURITY.md", "/CHANGELOG.md", "/CONTRIBUTING.md",
+  "/CODE_OF_CONDUCT.md", "/SUPPORT.md", "/.env.example", "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = [
+  "E501",   # long lines: docs/ASCII art/descriptions
+  "B008",
+  "SIM105",
+  "SIM108",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "S101"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "build", "dist"]
+skips = [
+  "B101",  # assert in tests only
+  "B404",  # subprocess is a core, documented feature
+  "B602",  # shell=True is the explicit purpose of run_command
+  "B603",
+  "B607",
+  "B105",  # dict keys like min_token_length are schema names, not credentials
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = false

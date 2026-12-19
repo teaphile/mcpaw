@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest a capability or improvement
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MCPANYWHERE exposes real machines to AI agents. Proposals that widen
+        access must explain the new risk and how the operator controls it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security / access impact
+      description: Does it add a tool, widen the jail, weaken a default, or add a dependency? How is it opt-in, audited and revocable?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Tools / capabilities
+        - Access control / policy
+        - Installer / service
+        - Tunnels / networking
+        - Documentation
+        - Tests / CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to open a pull request for this.
+          required: false
